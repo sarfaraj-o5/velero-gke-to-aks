@@ -1,0 +1,22 @@
+# # Restore the application to AKS
+# Follow the below steps to restore the backup:
+
+# Make sure to have the same StorageClass available in Azure as used by GKE Persistent Volumes. For example, if the Storage Class of the PVs is “persistent-ssd”, create the same on AKS using below template:
+---
+
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: persistent-ssd // same name as GKE StorageClass
+provisioner: kubernetes.io/azure-disk
+parameters:
+  storageaccounttype: Premium_LRS
+  kind: Managed
+---
+
+# Run Velero restore.
+# velero restore create testrestore --from-backup testbackup
+
+# You can monitor the progress of restore:
+# velero restore describe testrestore --details
+
